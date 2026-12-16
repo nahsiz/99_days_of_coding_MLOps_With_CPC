@@ -1,0 +1,5 @@
+## Day 37: Decision Tree Pruning, Feature Importance & CV Benchmark (Breast Cancer Dataset)
+
+- **What I built:** A Day 37 classical ML notebook on `breast_cancer.csv` (569 rows, 30 numeric features) analyzing Decision Tree overfitting vs. `max_depth` pruning, plotting Random Forest top-10 feature importances, and benchmarking 5 models against a `DummyClassifier` baseline using 5-fold CV and ROC-AUC.
+- **What broke:** `breast_cancer.csv` includes both `target` (0/1) and a text `diagnosis` column (`malignant`/`benign`), which is an exact duplicate of the label and would cause trivial target leakage if left in `x`, while an unpruned Decision Tree (`max_depth=None`) overfit with 100% train accuracy vs. 90.99% 5-fold CV.
+- **What I learned:** Pruning the Decision Tree to `max_depth=4` boosted 5-fold CV from 90.99% to 93.85% (+2.86%), Random Forest highlighted `worst area` (0.1400) and `worst concave points` (0.1295) as top diagnostic signals, and scaled `LogisticRegression` led overall at 98.02% (+/- 1.28%) CV and 0.9954 ROC-AUC (only 2 errors out of 114 test cases).
