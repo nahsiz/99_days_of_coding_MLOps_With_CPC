@@ -1,0 +1,5 @@
+## Day 38: Classical ML Regression — Ridge, Lasso & CV Benchmark (Diabetes Dataset)
+
+- **What I built:** A Day 38 classical ML regression notebook on `day_008_diabetes.csv` (442 rows, 10 numeric features, continuous `target`), establishing a `DummyRegressor` mean baseline, tuning `Ridge` and `Lasso` regularization via 5-fold CV, benchmarking 6 regressors, and plotting feature weights and residual diagnostics.
+- **What broke:** Unlike Days 32–37 (all classification), `day_008_diabetes.csv` has a continuous progression score (25–346), so classification metrics fail and high Lasso penalties (`alpha >= 50`) zeroed out all features and collapsed CV `R²` to the dummy baseline (-0.0305).
+- **What I learned:** On small, linear-friendly tabular regression datasets, regularized linear models outperform tree ensembles—`Ridge (alpha=50.0)` led 5-fold CV at `R² = 0.4564` (CV RMSE 55.85 vs. dummy 77.98; Test `R² = 0.4610`, Test RMSE 53.44), `Lasso (alpha=1.0)` automatically dropped redundant feature `s2`, and `bmi` (+23.65), `s5` (+18.38), and `bp` (+15.11) were the strongest predictors.
