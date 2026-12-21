@@ -1,0 +1,5 @@
+## Day 42: Classical ML Regression & Leakage Prevention (Retail Sales Dataset)
+
+- **What I built:** A Day 42 Phase 2 regression notebook on `retail_sales_dataset.csv` (1,000 transactions, 9 columns) with a leakage-free `ColumnTransformer` (`StandardScaler` + `OneHotEncoder`), `DummyRegressor` mean baseline, 5-fold CV benchmark across 13 models, `GridSearchCV` tuning for `Ridge`, and residual diagnostics.
+- **What broke:** Keeping `Price per Unit` alongside `Quantity` created deterministic target leakage (`Total Amount == Quantity * Price per Unit`, giving `RandomForest` a trivial `R² = 1.0000`), so I removed `Price per Unit` to test real-world spend prediction; complex tree models then overfit the synthetic noise heavily (`Decision Tree` dropped to negative CV `R²`).
+- **What I learned:** Without `Price per Unit`, customer demographics, category, and calendar date carry weak signal for unit-price tier—so regularized linear models (`Ridge`, `Lasso`, `ElasticNet`) generalize best and outperform both `DummyRegressor` and high-variance tree ensembles.
