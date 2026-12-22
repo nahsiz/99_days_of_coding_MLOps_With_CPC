@@ -1,0 +1,5 @@
+## Day 43: Imbalanced Classification & ROC-AUC (E-Commerce Customer Behavior)
+
+- **What I built:** A Day 43 Phase 2 imbalanced classification notebook on `day_013_ecommerce_customer_behavior.csv` (1,000 customers, 11 columns) predicting 3-class `customer_segment` (`Returning`: 50.4%, `Loyal`: 25.0%, `New`: 24.6%) using a leakage-free `ColumnTransformer` pipeline, `class_weight='balanced'`, `classification_report`, and multi-class `roc_auc_score`.
+- **What broke:** Because `Returning` makes up half the dataset and the behavioral features show weak separation between segments, the default `DummyClassifier(strategy='most_frequent')` reached 50.37% CV accuracy (50.50% test) while scoring only 0.2233 Macro F1—and `Logistic Regression (balanced)` dropped raw accuracy to 35.00% CV in exchange for higher minority-class recall.
+- **What I learned:** Accuracy hides class-imbalance failure; evaluating `Macro F1` and `ROC-AUC (OVR)` exposes both the benefit of `class_weight='balanced'` (lifting `Logistic Regression` CV Macro F1 from 0.2625 to 0.3426) and the true signal ceiling of the features.
