@@ -1,0 +1,5 @@
+## Day 44: Fuel Consumption CO2 Regression & Mixed-Feature Pipeline
+
+- **What I built:** A Day 44 Phase 2 regression notebook on `FuelConsumption.csv` (638 unique vehicles after dropping 1 duplicate) using a leakage-free `ColumnTransformer` (`StandardScaler` + `OneHotEncoder`), `DummyRegressor` mean baseline, 5-fold CV benchmark across 13 models, `GridSearchCV` tuning for `Ridge`, and residual diagnostics.
+- **What broke:** The raw target column had a trailing space (`'COEMISSIONS '`), `Year` was constant at `2000` (zero variance), and 1 exact duplicate row existed—all cleaned before train/test splitting; rare vehicle categories also required `handle_unknown='ignore'` in `OneHotEncoder`.
+- **What I learned:** Because CO2 emissions scale nearly linearly with fuel consumption and fuel type, regularized linear models led the benchmark—`GridSearchCV`-tuned `Ridge` (`alpha=0.01`) tied `LinearRegression` at `R² = 0.9940` CV (RMSE 5.02 g/km vs. dummy 65.58 g/km; Test `R² = 0.9796`, Test RMSE 9.24 g/km, Test MAE 4.25 g/km), while `SVR (RBF, C=100)` reached the highest hold-out test score (`R² = 0.9917`, Test RMSE 5.90 g/km).
