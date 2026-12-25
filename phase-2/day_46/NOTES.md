@@ -1,0 +1,5 @@
+## Day 46: Air Quality Multi-Class Classification — Full Phase 2 Pipeline
+
+- **What I built:** A Day 46 Phase 2 multi-class classification notebook on `updated_pollution_dataset.csv` (5,000 rows, 9 numeric features, 4 imbalanced `Air Quality` classes) combining every milestone reviewed in the recap video: Day 32 scaler comparison, Day 33 linear SVM, Day 34 5-fold stratified CV, Day 35 `DummyClassifier` baseline, Day 43 `class_weight='balanced'` + multi-class `ROC-AUC`, and Day 47 `GridSearchCV`.
+- **What broke:** Running separate `cross_val_score` calls across many models and metrics was slow on 5,000 rows, so I switched to a single `cross_validate` call computing accuracy, Macro F1, and ROC-AUC (OVR) simultaneously.
+- **What I learned:** Real models massively beat the `DummyClassifier` baseline (`40.00%` CV/test accuracy); `GridSearchCV`-tuned `RandomForestClassifier(class_weight='balanced')` (`{'max_depth': None, 'n_estimators': 200}`) achieved `0.9557` CV accuracy, `0.9490` test accuracy, `0.9216` test Macro F1, and `0.9933` test ROC-AUC (OVR).
